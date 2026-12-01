@@ -382,26 +382,7 @@ Five non-negotiable rules, then the style.
   pinentry cannot prompt from a non-interactive shell — stop and tell me; I
   unlock the key, then you retry.
 
-**Be concise.** Default to a single subject line and stop there. Add a body
-only when the *why* is not obvious from the diff (a non-trivial trade-off, a
-subtle bug, a reason a reviewer would otherwise ask about). No filler, no
-restating the diff in prose, no bullet list of every file touched.
-
-Subject line:
-
-- Imperative mood, lowercase, no trailing period, aim for ≤ ~50 chars:
-  `add jwt claim tracing`, not `Added JWT claim tracing.` Never vague:
-  `update code`, `fix stuff`, `wip`.
-- An optional `area:` prefix is fine when it sharpens the scope, matching the
-  repo's existing log — e.g. `chart: wire operation filtering`. Read
-  `git log --oneline` first and follow whatever style is already there rather
-  than imposing a new one.
-
-Body (only when needed):
-
-- Separate from the subject with a blank line, wrap at ~72 chars.
-- Explain *why*, not *what* — the diff already shows the what.
-- Keep it short: a sentence or two beats a paragraph.
+Load the `commit-conventions` skill before writing a commit message.
 
 Pull and merge requests are **not** covered here — see the `pr-conventions`
 skill.

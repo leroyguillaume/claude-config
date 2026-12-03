@@ -283,6 +283,8 @@ Before writing feature code, check that these exist:
       (`mise-conventions`)
 - [ ] a `Taskfile.yml` holding the commands contributors and CI run
       (`task-conventions`)
+- [ ] a `pollen.yaml` deploying the agent skills the project's work calls
+      for (`pollen-conventions`)
 - [ ] `README.md`, `CONTRIBUTING.md`, and `ARCHITECTURE.md` when warranted
       (rule 3)
 - [ ] `SECURITY.md` when the repository is public

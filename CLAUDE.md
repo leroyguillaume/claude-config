@@ -431,6 +431,11 @@ skill.
   merge methods, head-branch deletion, the default branch's ruleset, Pages
   and a public repository's security features follow `github-repo-settings` and
   `github-actions-conventions` with no ask.
+- **So are my own GitLab projects' merge settings** — fast-forward merge
+  method, merge trains, merged results pipelines, *Pipelines must succeed*,
+  as `gitlab-repo-settings` covers them — with no ask. Own means a namespace
+  that is my user or a group I belong to: compare it with `glab api user` and
+  `glab api groups?min_access_level=10`.
 
 ## Repositories that aren't mine
 

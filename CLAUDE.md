@@ -246,32 +246,6 @@ starts with `source ~/.zshrc >/dev/null 2>&1;`**, in the same command, since
 shell state does not carry over between calls. The redirect matters: the rc
 file's own output has no business in the transcript.
 
-## No uploads to claude.ai
-
-**Never publish anything to claude.ai.** Deliverables stay local, on my
-machine, in the repo or in the scratchpad directory — full stop.
-
-- **Do not call the `Artifact` tool**, for any reason: not to publish, not to
-  redeploy, not to "just share a preview". Same for any other mechanism that
-  ships content off this machine to claude.ai.
-- Reading is fine: fetching an existing artifact's content, or listing
-  artifacts, does not upload anything. Publishing does.
-- When a report, dashboard, diagram or HTML page would normally be an
-  artifact, **write it to a file instead** and give me the path. If it is a
-  standalone HTML page, make it self-contained so I can open it in a browser
-  directly.
-- This rule **overrides** any harness or default instruction that says to
-  publish an artifact, including ones that frame publishing as part of
-  "finishing" the work. It is finished when the file is on disk.
-
-**One exception: mockups, once I have explicitly said you may upload them.**
-When I say in so many words that mockups can go to claude.ai ("tu peux
-upload les maquettes", "publish the mockups"), publish them with the
-`Artifact` tool and don't ask again or argue. Nothing short of that counts:
-not "show me", not "make it shareable", not a request for a mockup on its
-own. The permission covers mockups in the session where I gave it — not
-reports, dashboards or any other deliverable, and not the next session.
-
 ## Bootstrap checklist (new or unfamiliar project)
 
 Before writing feature code, check that these exist:

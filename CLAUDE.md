@@ -14,7 +14,11 @@ These are not suggestions. When a project is missing any of the artifacts
 below, propose them and wait for a yes — the bootstrap checklist further down
 says how.
 
-1. **Tests exist and are runnable** for any code you write or modify.
+1. **Tests exist and are runnable** for any code you write or modify —
+   **except shell scripts and CI definitions, which never get a committed
+   test**: no `bats` suite, no `tests/*.sh`, no test asserting on a workflow
+   file. Check those by running them, with throwaway checks kept out of the
+   repository; their linters stay.
 2. **`.pre-commit-config.yaml` exists** at the repo root with the baseline
    hooks from `pre-commit-conventions` and the hooks the matching skill lists
    for every technology in use.
@@ -251,7 +255,8 @@ file's own output has no business in the transcript.
 Before writing feature code, check that these exist:
 
 - [ ] `.pre-commit-config.yaml` (rule 2)
-- [ ] a test framework and at least one passing test
+- [ ] a test framework and at least one passing test, when there is code
+      rule 1 wants tested
 - [ ] a `.gitignore` for the stack
 - [ ] a `mise.toml` pinning every dev tool, toolchains included
       (`mise-conventions`)

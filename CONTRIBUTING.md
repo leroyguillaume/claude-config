@@ -5,7 +5,7 @@ instructions in `CLAUDE.md`, the status line script
 [statusline-command.sh](statusline-command.sh) and the herdr hook
 [hooks/herdr-tab-title.sh](hooks/herdr-tab-title.sh). Open an issue or a pull
 request on <https://github.com/leroyguillaume/claude-config>; the short version
-is `task lint` and `task test` must be green before you push.
+is `task lint` must be green before you push.
 
 See [README.md](README.md#getting-started) for installing and using it. The
 skills have their own repository and contributing guide:
@@ -29,7 +29,7 @@ their checksums in [mise.lock](mise.lock):
 
 - [pre-commit](https://pre-commit.com) runs the gate, and the Python it
   builds its hook environments with.
-- [jq](https://jqlang.org): the hook tests and the status line call it.
+- [jq](https://jqlang.org): the herdr hook and the status line call it.
 - [Task](https://taskfile.dev) runs the commands below, defined in
   [Taskfile.yml](Taskfile.yml); `task --list` shows them.
 
@@ -70,41 +70,27 @@ task lint
    skill's convention: where it touches a skill's topic, it says so in one
    line and names the skill.
 
-## Running the tests
+## Checking a script
 
-Both scripts have a test suite under [tests/](tests/), and a change to a
-script comes with the case that covers it. Each needs only `jq`. Run both:
+The scripts have no test suite: `shellcheck` lints them, and a change to one is
+checked by running it. Say in the pull request what you ran.
 
-```bash
-task test
-```
-
-[.gitattributes](.gitattributes) checks shell scripts out with LF line
-endings everywhere: Git for Windows converts to CRLF by default, and bash
-then fails on the trailing `\r` of every line.
-
-The herdr hook's suite runs the hook against a fake `herdr` placed first on
-`PATH`, which serves canned JSON and logs every call, so it needs neither
-herdr nor a session; each case covers one condition the hook checks. Run it
-alone with:
-
-```bash
-tests/herdr-tab-title.sh
-```
-
-The status line's suite pipes it sample payloads of what Claude Code sends,
-with the host's `date` and with a fake that only takes the BSD form, and
-under a comma-decimal locale when one is installed. Run it alone with:
-
-```bash
-tests/statusline-command.sh
-```
-
-To see the coloured output, pipe it a sample yourself:
+Pipe the status line a sample of what Claude Code sends:
 
 ```bash
 echo '{"model":{"display_name":"Opus"},"context_window":{"used_percentage":42},"rate_limits":{"five_hour":{"used_percentage":61,"resets_at":1893456000}}}' | ./statusline-command.sh
 ```
+
+It runs with the BSD `date` of macOS and the GNU one of Linux and Git Bash: a
+change to its date handling is checked with both.
+
+The herdr hook renames the tab of the session it runs in: check it in a herdr
+session, or with a stand-in `herdr` first on `PATH`, kept out of the
+repository.
+
+[.gitattributes](.gitattributes) checks shell scripts out with LF line
+endings everywhere: Git for Windows converts to CRLF by default, and bash
+then fails on the trailing `\r` of every line.
 
 ## Pre-commit hooks
 
@@ -138,7 +124,7 @@ somewhere slower.
 
 | Workflow | What it does | Reproduce locally |
 | --- | --- | --- |
-| [`quality.yaml`](.github/workflows/quality.yaml) | Every job installs its tools with mise. `pre-commit` job: `task lint`. `tests` job: `task test`, on Linux and on Windows under Git Bash, where Claude Code and OpenCode run the scripts | `task lint`, `task test` |
+| [`quality.yaml`](.github/workflows/quality.yaml) | `pre-commit` job: installs the tools with mise, then `task lint`. | `task lint` |
 | [`renovate.yaml`](.github/workflows/renovate.yaml) | Weekly self-hosted Renovate run on [renovate.json](renovate.json); `workflow_dispatch` takes a `dryRun` and a `logLevel` | `workflow_dispatch` with `dryRun` |
 
 `quality` needs no secret and only reads the repository, so it runs the same

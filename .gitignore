@@ -18,7 +18,6 @@
 !/mise.toml
 !/renovate.json
 !/statusline-command.sh
-!/tests/
 
 # herdr installs and manages its own hook script here; only ours is versioned
 !/hooks/

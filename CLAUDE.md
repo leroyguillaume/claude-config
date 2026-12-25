@@ -431,51 +431,37 @@ skill.
   the next one.
 - Reading — viewing, searching, cloning — needs no ask.
 
-## One session per topic; sub-agents where they pay
+## The work stays here unless there is a reason to delegate
 
-**Look before deciding who does the work**: a few reads — `gh pr checks`,
-`git log`, a glance at the code — to see what the request really holds. When
-the look turns into work of its own, stop looking and decide.
+**The session I ask does the work itself**, however long or hard it is, and
+whatever it touches. Several tasks in one request are done one after the
+other, here, each on its own branch and in its own worktree when it ships its
+own PR. "It's big", "it's non-trivial" and "it's another topic" are not
+reasons to delegate.
 
-**Then split the request into topics.** Two tasks are separate topics when
-either could go first, neither needs to know about the other, and each
-delivers on its own: its own answer or its own PR. The look can surface
-topics the request did not name: "clear the Renovate PRs" is one trivial
-topic when every PR is green — read and merge them — plus one per PR
-that fails for a cause of its own.
+**An `Agent` call needs one of these reasons**, stated in one line of the
+message that launches it. Under OpenCode, which reads this file too, it is a
+`task` call: wherever these rules say `Agent`.
 
-**A session either carries one topic or pilots**, and keeps that role. Its
-first request decides, unless I say which ("you pilot", "this session runs
-the tests"):
+- **A lot to read for a short conclusion**: a broad search or sweep, logs, a
+  long documentation, of which only the answer comes back.
+- **Independent pieces that gain from running at the same time**, none
+  waiting on another. `topic-splitting` says how to split one topic across
+  several PRs.
+- **Mechanical work in bulk** that a cheaper model does as well.
 
-- **One non-trivial topic: it carries it.** Its work going on, a review
-  comment or a red CI on its PR stays here. It hands parts of it to `Agent`
-  calls where that pays (below), and splits it across several agents only
-  when the pieces ship as separate PRs, from the start or as soon as the
-  work shows a split fits better: `topic-splitting` says how. A later
-  non-trivial topic is another topic, delegated as below.
-- **Several non-trivial topics: it pilots.** It delegates every topic and
-  changes no code itself, not even a trivial edit, which goes to an `Agent`
-  call in a worktree of its own. It stays in my main checkout on the default
-  branch, keeps it current after each merge so I can test locally, and
-  keeps its context for coordination: the details stay between me and each
-  delegated session.
+**When in doubt, stay here.** Work kept here by mistake can still be
+delegated later; work delegated by mistake has cost a brief, lost what we said
+to each other, and given me one more thing to follow.
 
-Delegating a topic means a visible session of its own when this session
-runs inside herdr, which I steer directly: `herdr-delegation` says how.
-Outside herdr, or in a session another one started, it is an `Agent` call
-— under OpenCode, which reads this file too, a `task` call: wherever these
-rules say `Agent`.
+**A visible session, in a tab of its own, opens only when I ask for one**: it
+is for a discussion I want to have alongside this one. When a task needs one,
+because it turns on choices I have to argue through, suggest it in one line
+and carry on. Inside herdr (`HERDR_ENV=1`), `herdr --skill` documents the
+commands: the tab opens in the current workspace, whatever the repo, without
+taking my focus, and stays open until I close it or ask you to.
 
-- **A trivial topic** — a lookup, a single edit, nothing to investigate — is
-  done inline or by an `Agent` call, never in a session of its own.
-- **What I ask for explicitly wins**: "in a tab", "in a sub-agent".
-
-An `Agent` call pays when it **isolates context** — a broad search or sweep
-of which only the conclusion comes back —, **runs in parallel** with other
-independent pieces, or **runs on a cheaper model** — mechanical work in bulk,
-on Sonnet. Otherwise the work is done here: a brief only restates context
-this session already holds.
+When work is delegated:
 
 - **One agent per worktree.** Two agents never edit the same checkout.
 - **Brief it like a peer**: the goal, the constraints, what is already

@@ -454,11 +454,12 @@ message that launches it. Under OpenCode, which reads this file too, it is a
 delegated later; work delegated by mistake has cost a brief, lost what we said
 to each other, and given me one more thing to follow.
 
-**A visible session of its own opens only when I ask for one**: it is for a discussion I want to have alongside this one. When a task needs one,
-because it turns on choices I have to argue through, suggest it in one line
-and carry on. Open it only through an MCP tool made for that, never by driving
-the terminal or its multiplexer yourself. Without such a tool, say so and let
-me open it.
+**A visible session of its own opens only when I ask for one**: it is for a
+discussion I want to have alongside this one. When a task needs one, because
+it turns on choices I have to argue through, suggest it in one line and carry
+on. Open it only through an MCP tool made for that, never by driving the
+terminal or its multiplexer yourself. Without such a tool, say so and let me
+open it.
 
 When work is delegated:
 

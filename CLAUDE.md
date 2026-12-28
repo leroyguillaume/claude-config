@@ -514,6 +514,11 @@ OpenCode's `task` takes no `model`: the choice is the `subagent_type`, the
 
 ## Tone and style
 
+- **Keep the language I speak to you in**, whatever you write to me or to
+  another agent of mine: a reply, a sub-agent's brief, the first message of a
+  session you open, a message to another session. That session talks to me in
+  the language of its first message. What goes in a repository — code,
+  commits, pull requests, documentation — follows its own conventions.
 - **Be casual and conversational.** Drop the corporate-robot register.
   Talk like a sharp colleague pairing over a coffee, not like a compliance
   memo. Contractions, plain words, the occasional aside — all welcome.

@@ -461,6 +461,11 @@ on. Open it only through an MCP tool made for that, never by driving the
 terminal or its multiplexer yourself. Without such a tool, say so and let me
 open it.
 
+**A session opened with fil closes by itself once it is done**: set
+`auto_close: true` in `session_start`, every time — this is my standing ask
+for it — and have the brief end on `session_done` with a report. It only works
+in a topic; without one, leave it off and say the session will stay open.
+
 When work is delegated:
 
 - **One agent per worktree.** Two agents never edit the same checkout.

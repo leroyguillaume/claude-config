@@ -39,6 +39,9 @@ says how.
    appears a third time, extract it. Do not extract earlier. Do not build
    speculative abstractions. A language skill may set a different threshold
    when it states why.
+6. **Business logic is pure functions over immutable data by default**: I/O,
+   the clock, randomness and the environment stay at the edges. See
+   `functional-conventions`.
 
 ## Never link outside the project with a relative path
 

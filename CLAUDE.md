@@ -464,10 +464,12 @@ on. Open it only through an MCP tool made for that, never by driving the
 terminal or its multiplexer yourself. Without such a tool, say so and let me
 open it.
 
-**A session opened with fil closes by itself once it is done**: set
-`auto_close: true` in `session_start`, every time — this is my standing ask
-for it — and have the brief end on `session_done` with a report. It only works
-in a topic; without one, leave it off and say the session will stay open.
+**A session opened with fil always belongs to a topic, and closes by itself
+once it is done.** Use the topic that fits, or create one without asking: this
+is my standing ask for it. Set `auto_close: true` in `session_start`, every
+time, and have the brief end on `session_done` with a report. When the session
+is there for a discussion, a review included, it calls `session_done` only
+once I say we are finished, never right after its first answer.
 
 When work is delegated:
 
